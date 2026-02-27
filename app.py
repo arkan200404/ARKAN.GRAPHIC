@@ -2,10 +2,22 @@ import streamlit as st
 import base64
 import os
 
-# ڕێکخستنی لاپەڕە بۆ مۆبایل و کۆمپیوتەر
+# ڕێکخستنی لاپەڕە
 st.set_page_config(page_title="ARKAN.GRAPHIC | Official", page_icon="🎨", layout="centered")
 
-# --- ستایل و دیزاینی تایبەت بە مۆبایل (Mobile Optimized) ---
+# --- کۆدێکی جادوویی بۆ شاردنەوەی هەموو شتە زیادەکانی ستریملیت (Header, Menu, Footer) ---
+hide_st_style = """
+            <style>
+            #MainMenu {visibility: hidden;}
+            footer {visibility: hidden;}
+            header {visibility: hidden;}
+            .stAppDeployButton {display:none;}
+            #stDecoration {display:none;}
+            </style>
+            """
+st.markdown(hide_st_style, unsafe_allow_html=True)
+
+# --- ستایل و دیزاینی مۆبایل ---
 st.markdown("""
     <style>
     .stApp {
@@ -15,26 +27,25 @@ st.markdown("""
     .logo-container {
         display: flex;
         justify-content: center;
-        margin-top: 20px;
+        margin-top: 10px;
     }
     .logo-img {
-        width: 150px; /* قیاسێکی گونجاو بۆ مۆبایل */
-        height: 150px;
+        width: 160px;
+        height: 160px;
         border-radius: 50%;
         object-fit: cover;
         border: 3px solid #a445ff;
-        box-shadow: 0 0 20px #a445ff;
+        box-shadow: 0 0 25px #a445ff;
     }
     .title-text {
         text-align: center;
-        font-size: 2rem;
+        font-size: 2.2rem;
         font-weight: 900;
-        margin: 15px 0;
+        margin: 10px 0;
         background: linear-gradient(to right, #fff, #a445ff);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
-    /* ستایلی دوگمەکان بۆ ئەوەی لە مۆبایلدا ئاسان بن بۆ کلیک کردن */
     .stLinkButton>a {
         width: 100% !important;
         border-radius: 15px !important;
@@ -54,12 +65,11 @@ st.markdown("""
         background: #a445ff !important;
         color: black !important;
     }
-    /* ستایل بۆ لێدەری میوزیکەکە */
     .audio-player {
         width: 100%;
-        margin: 10px 0;
-        filter: invert(1); /* سپی کردنی کۆنتڕۆڵەکان */
-        opacity: 0.7;
+        margin-bottom: 20px;
+        filter: invert(1);
+        opacity: 0.6;
     }
     </style>
     """, unsafe_allow_html=True)
@@ -72,14 +82,13 @@ if os.path.exists("logo.png"):
 
 st.markdown("<h1 class='title-text'>ARKAN.GRAPHIC</h1>", unsafe_allow_html=True)
 
-# --- بەشی میوزیک (بە شێوازی ستاندارد کە لە مۆبایل باشتر کار دەکات) ---
+# میوزیک پلەیەر
 music_file = "audio mp3.MP3"
 if os.path.exists(music_file):
     with open(music_file, "rb") as f:
-        m_data = f.read()
-        m_b64 = base64.b64encode(m_data).decode()
+        m_b64 = base64.b64encode(f.read()).decode()
         st.markdown(f"""
-            <div style="text-align: center; margin-bottom: 20px;">
+            <div style="text-align: center;">
                 <p style="font-size: 0.8rem; color: #00fff2; margin-bottom: 5px;">🎵 Play Background Music</p>
                 <audio controls class="audio-player">
                     <source src="data:audio/mp3;base64,{m_b64}" type="audio/mp3">
@@ -87,7 +96,7 @@ if os.path.exists(music_file):
             </div>
         """, unsafe_allow_html=True)
 
-# دوگمەی لینکەکان
+# دوگمەکان
 st.link_button("📸 Instagram", "https://www.instagram.com/arkan.graphicc/", use_container_width=True)
 st.link_button("👻 Snapchat", "https://www.snapchat.com/add/arkan.graphic", use_container_width=True)
 st.link_button("💬 Telegram Channel", "https://t.me/arkangraphic011", use_container_width=True)
